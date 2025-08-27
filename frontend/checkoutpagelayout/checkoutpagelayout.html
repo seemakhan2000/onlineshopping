@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding-top: 140px; 
+  min-height: 100vh; 
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+}
+
+
+    .checkout-logo {
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .checkout-logo img {
+      width: 88px;
+      height: 75px;
+    }
+
+    .divider-line {
+      border-top: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+
+    .checkout-container {
+      display: flex;
+      width: 100%;
+      padding: 0 2rem 2rem;
+      gap: 2rem;
+    }
+
+    .checkout-left,
+    .checkout-right {
+      padding: 2rem;
+      border-radius: 8px;
+      background-color: #ffffff;
+    }
+
+    .checkout-left {
+      flex: 1;
+      
+    }
+
+    .checkout-right {
+      flex: 1;
+      background-color: #f3f3f3;
+      
+    }
+
+    .form-control, .form-select {
+      border-radius: 6px;
+      height: 52px;
+    }
+
+    .btn-success {
+      background-color: #28a745;
+      border-color: #28a745;
+    }
+
+    /* Cart styling */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+       margin-bottom: 1.7rem;
+      padding-bottom: 1rem;
+      
+    }
+
+    .cart-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-grow: 1;
+    }
+
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+    }
+
+    .cart-item-info .details {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .cart-item-price {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #111;
+      white-space: nowrap;
+    }
+
+    .discount-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .discount-row input {
+      flex: 1;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      
+      padding-top: 0.8rem;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-container {
+        flex-direction: column;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+ 
+<header class="fixed-top bg-white shadow" style="z-index: 1030;">
+  <!-- Top Banner -->
+  <div class="top-banner text-center bg-dark text-white py-1">
+    FREE SHIPPING IN PAKISTAN || INTERNATIONAL SHIPPING ALSO AVAILABLE
+  </div>
+
+  <div class="container-fluid py-2 px-4 bg-white border-bottom">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+      <div class="d-flex align-items-center gap-2">
+        <img src="../imges/logo.webp" alt="Logo" height="60" />
+        <strong class="text-dark fs-5">MY SHOPE</strong>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <a href="#" class="text-dark text-decoration-none">Account</a>
+        <div class="input-group shadow-sm rounded-pill border border-1" style="width: 250px; overflow: hidden;">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search products..."
+    class="form-control border-0 rounded-start-pill ps-3"
+    onkeyup="handleSearch(event)"
+    style="box-shadow: none;"
+  />
+  <button
+    class="btn btn-outline-secondary border-0 rounded-end-pill"
+    type="button"
+    onclick="triggerSearch()"
+    style="background-color: #f8f9fa;"
+  >
+    <i class="bi bi-search"></i>
+  </button>
+</div>
+       <a class="text-dark fs-6 d-flex align-items-center text-decoration-none"
+   href="#" onclick="openCart();">
+  <i class="bi bi-cart3 me-1"></i> 
+  <span>Cart: <span id="cart-count">0</span></span>
+</a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid px-4">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-4 flex-nowrap" style="white-space: nowrap;">
+          <li class="nav-item"><a class="nav-link active" href="../index/index.html">HOME</a></li>
+          <li class="nav-item"><a class="nav-link active" href="../about.html">ABOUT US</a></li>
+          <li class="nav-item"><a class="nav-link active" href="formal.html">FORMALS</a></li>
+          <li class="nav-item"><a class="nav-link active" href="../luxury_formals/luxury_formals.html">LUXURY FORMALS</a></li>
+          <li class="nav-item"><a class="nav-link active" href="../lawn/lawn.html">LAWN</a></li>
+          <li class="nav-item"><a class="nav-link active" href="../bridal/bridal.html">BRIDAL</a></li>
+          <li class="nav-item"><a class="nav-link active" href="../best_sellers/best_sellers.html">BEST SELLERS</a></li>
+          
+          <li class="nav-item admin-only d-none"><a class="nav-link" href="../addProduct/addProduct.html">Add Product</a></li>
+          <li class="nav-item admin-only d-none"><a class="nav-link" href="../viewOrder/viewOrder.html">View Orders</a></li>
+          <li class="nav-item public-only">
+            <a class="nav-link" href="#" onclick="event.preventDefault(); showLoginModal();">LOGIN</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="divider-line"></div>
+  <div class="checkout-container">
+    <div class="checkout-left">
+      <h5>Contact</h5>
+      <input class="form-control mb-2" placeholder="Email or mobile phone number" />
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" checked />
+        <label class="form-check-label">Email me with news and offers</label>
+      </div>
+
+      <h5>Delivery</h5>
+      <select class="form-select mb-2"><option>Pakistan</option></select>
+      <div class="row">
+        <div class="col-md-6 mb-2"><input class="form-control" placeholder="First name" /></div>
+        <div class="col-md-6 mb-2"><input class="form-control" placeholder="Last name" /></div>
+      </div>
+      <input class="form-control mb-2" placeholder="Address" />
+      <div class="row">
+        <div class="col-md-6 mb-2"><input class="form-control" placeholder="City" /></div>
+        <div class="col-md-6 mb-2"><input class="form-control" placeholder="Postal code (optional)" /></div>
+      </div>
+      <input class="form-control mb-3" placeholder="Phone" />
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" />
+        <label class="form-check-label">Save this information for next time</label>
+      </div>
+      <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" />
+        <label class="form-check-label">Text me with news and offers</label>
+      </div>
+
+      <h5>Shipping method</h5>
+      <select class="form-select mb-4"><option>Standard Shipping - Free</option></select>
+
+      <h5>Payment</h5>
+<p><strong>All transactions are secure and encrypted.</strong></p>
+
+<!-- Payment Section -->
+<div class="radio-box mb-4">
+  <div class="form-check mb-2">
+    <input class="form-check-input" type="radio" name="payment" id="card" />
+    <label class="form-check-label" for="card">Debit or Credit Card</label>
+  </div>
+
+  <div class="form-check mb-2">
+    <input class="form-check-input" type="radio" name="payment" id="bank" />
+    <label class="form-check-label" for="bank">Bank Transfer</label>
+  </div>
+
+  <div id="bank-details" style="display: none; font-size: 0.9rem; color: #555; margin-top: 8px;">
+    <p>
+      You will get a call from our representative who will share the bank details with you after you complete the order. Payment will have to be made before we ship the order. Place the order by pressing the Complete order button below.
+    </p>
+  </div>
+</div>
+
+
+      <div class="radio-box">
+  <div class="form-check mb-2">
+    <input class="form-check-input" type="radio" name="billing" id="same" />
+    <label class="form-check-label" for="same">Same as shipping address</label>
+  </div>
+
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="billing" id="different" />
+    <label class="form-check-label" for="different">Use a different billing address</label>
+  </div>
+</div>
+
+<div id="billing-form" style="display: none; margin-top: 1rem;">
+  <select class="form-select mb-2">
+    <option>Pakistan</option>
+  </select>
+  <div class="row">
+    <div class="col-md-6 mb-2">
+      <input class="form-control" placeholder="First name" />
+    </div>
+    <div class="col-md-6 mb-2">
+      <input class="form-control" placeholder="Last name" />
+    </div>
+  </div>
+  <input class="form-control mb-2" placeholder="Address" />
+  <div class="row">
+    <div class="col-md-6 mb-2">
+      <input class="form-control" placeholder="City" />
+    </div>
+    <div class="col-md-6 mb-2">
+      <input class="form-control" placeholder="Postal code (optional)" />
+    </div>
+  </div>
+  <input class="form-control mb-3" placeholder="Phone (optional)" />
+</div>
+
+     <button class="btn btn-dark w-100" onclick="submitOrder()">Complete Order</button>
+
+    </div>
+
+    <!-- RIGHT SIDE: CART -->
+    <div class="checkout-right">
+      
+      <div id="cart-items"></div>
+
+      <div class="discount-row">
+        <input type="text" class="form-control" placeholder="Discount code" />
+        <button class="btn btn-outline-dark">Apply</button>
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotal">Rs 0</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>FREE</span>
+      </div>
+      <div class="total-row">
+        <span>Total (PKR)</span>
+        <span id="total">Rs 0</span>
+      </div>
+    </div>
+  </div>
+
+<div id="customToastContainer"></div>
+</body>
+<script src="checkoutpagelayout.js"></script>
+<script src="../index/cart.js"></script>
+<script src="../index/cart.js"></script>
+</html>
+
+   

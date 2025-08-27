@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="confirmed">
+<head>
+  <meta charset="UTF-8" />
+  <title>Confirmed Orders</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body data-mode="confirmed" style="padding-top: 60px;">
+    
+  <nav class="navbar navbar-expand-lg fixed-top ">
+    <div class="container-fluid">
+      <a class="navbar-brand text-black" href="../index/index.html">MyShop</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav admin-menu d-flex flex-row gap-3 align-items-center">
+          <li class="nav-item"><a class="nav-link" href="../addProduct/addProduct.html">Add Product</a></li>
+          <li class="nav-item"><a class="nav-link" href="./viewOrder.html">All Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="./viewPending.html">Pending Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="./viewConfirmed.html">Confirmed Orders</a></li>
+          <li class="nav-item"><a class="nav-link text-warning" href="#" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<div class="modal fade custom-modal-bottom" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderDetailsLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #e9f2ff;">
+        <h5 class="modal-title" id="orderDetailsLabel">Order Details</h5>
+        <button type="button" class="btn-close btn-close-black" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="orderDetailsBody">
+        <!-- Order details will be loaded here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="customToastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 2000;"></div>
+
+  <div class="container mt-5">
+    <h2 class="mb-4">Confirmed Orders</h2>
+    <div id="ordersList">Loading...</div>
+  </div>
+<script src="../config.js"></script>
+  <script src="viewOrder.js"></script>
+</body>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</html>

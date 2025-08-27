@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - MyShop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<header class="fixed-top bg-white shadow" style="z-index: 1030;">
+
+  <div class="top-banner text-center bg-dark text-white py-1">
+    FREE SHIPPING IN PAKISTAN || INTERNATIONAL SHIPPING ALSO AVAILABLE
+  </div>
+
+  <div class="container-fluid py-2 px-4 bg-white border-bottom">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+     
+      <div class="d-flex align-items-center gap-2">
+        <img src="./imges/logo.webp" alt="Logo" height="60" />
+        <strong class="text-dark fs-5">MY SHOPE</strong>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        
+        <div class="input-group shadow-sm rounded-pill border border-1" style="width: 250px; overflow: hidden;">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search products..."
+    class="form-control border-0 rounded-start-pill ps-3"
+    onkeyup="handleSearch(event)"
+    style="box-shadow: none;"
+  />
+  <button
+    class="btn btn-outline-secondary border-0 rounded-end-pill"
+    type="button"
+    onclick="triggerSearch()"
+    style="background-color: #f8f9fa;"
+  >
+    <i class="bi bi-search"></i>
+  </button>
+</div>
+       <a class="text-dark fs-6 d-flex align-items-center text-decoration-none"
+   href="#" onclick="openCart();">
+  <i class="bi bi-cart3 me-1"></i> 
+  <span>Cart: <span id="cart-count">0</span></span>
+</a>
+      </div>
+    </div>
+  </div>
+
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid px-4">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-4 flex-nowrap" style="white-space: nowrap;">
+          <li class="nav-item"><a class="nav-link active" href="./index/index.html">HOME</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">ABOUT US</a></li>
+          <li class="nav-item"><a class="nav-link active" href="./formal/formal.html">FORMALS</a></li>
+          <li class="nav-item"><a class="nav-link active" href="./luxury_formals/luxury_formals.html">LUXURY FORMALS</a></li>
+          <li class="nav-item"><a class="nav-link active" href="./lawn/lawn.html">LAWN</a></li>
+          <li class="nav-item"><a class="nav-link active" href="./bridal/bridal.html">BRIDAL</a></li>
+          <li class="nav-item"><a class="nav-link active" href="./best_sellers/best_sellers.html">BEST SELLERS</a></li>
+          <li class="nav-item public-only">
+            <a class="nav-link" href="#" onclick="event.preventDefault(); showLoginModal();">LOGIN</a>
+
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="container my-5">
+  <div class="row align-items-center">
+    <div class="col-md-6 mb-4 mb-md-0">
+      <div id="aboutCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner rounded shadow">
+          <div class="carousel-item active">
+            <img src="./imges/sliderfistimg.webp" class="d-block w-100" alt="Fashion 1">
+          </div>
+          <div class="carousel-item">
+            <img src="./imges/slider2pic.webp" class="d-block w-100" alt="Fashion 2">
+          </div>
+          <div class="carousel-item">
+            <img src="./imges/slider4.jpg" class="d-block w-100" alt="Fashion 3">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#aboutCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#aboutCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <h2 class="mb-4 text-uppercase fw-bold">Who We Are</h2>
+      <p><strong>MyShop</strong> is your premier destination for timeless elegance and modern fashion. Founded in 2022, our goal has always been to bring high-quality clothing, cosmetics, and accessories to style-conscious individuals across Pakistan and beyond.</p>
+      <p>Our collections feature bridal couture, festive formals, and everyday essentials like premium lawn wear. Every piece is curated with care, showcasing craftsmanship, quality, and cultural grace.</p>
+      <p>We’re proud to offer:</p>
+      <ul class="list-unstyled ms-3">
+        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Handpicked quality products</li>
+        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Affordable luxury for all</li>
+        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Fast shipping & dedicated support</li>
+      </ul>
+      <p class="mt-4"><strong>Thank you for being part of the MyShop journey!</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal fade" id="adminLoginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content login">
+      <div class="modal-header">
+        <h5 class="modal-title">Admin Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); handleAdminLogin();">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control" id="adminUsername" autocomplete="off" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" id="adminPassword" autocomplete="new-password" required />
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">Login</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="rightCartPanel" class="position-fixed top-0 end-0 bg-white shadow h-100 d-flex flex-column"
+     style="width: 400px; z-index: 1050; transform: translateX(100%); transition: transform 0.3s;">
+  
+  <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Your Cart</h5>
+    <button class="btn-close" onclick="closeCart()"></button>
+  </div>
+
+  <div id="cart-items" class="p-3 flex-grow-1 overflow-auto"></div>
+
+  <div class="border-top p-3 bg-white sticky-bottom">
+    <h6 class="mb-3">Total: Rs. <span id="cart-total">0</span></h6>
+    <button class="btn btn-dark w-100" onclick="goToCheckout()">Checkout</button>
+  </div>
+</div>
+
+<a href="https://wa.me/923001234567" target="_blank"
+   class="whatsapp-float d-flex align-items-center justify-content-center"
+   aria-label="Chat on WhatsApp">
+  <i class="bi bi-whatsapp fs-2 text-white"></i>
+</a>
+
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+  <div class="container">
+    <p class="mb-1">&copy; 2025 MyShop. All rights reserved.</p>
+    <small>Designed with ❤️ by the MyShop Team</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+ <script script src="./index/index.js"></script>
+  <script src="./index/cart.js"></script>
+   <script src="./preview/preview.js"></script>
+</body>
+</html>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const loginTime = localStorage.getItem("adminLoginTime");
+    const isLoggedIn = loginTime && (Date.now() - parseInt(loginTime)) < 60000;
+
+    const adminLinks = document.querySelectorAll(".admin-only");
+    const publicLinks = document.querySelectorAll(".public-only");
+
+    adminLinks.forEach(el => el.classList.toggle("d-none", !isLoggedIn));
+    publicLinks.forEach(el => el.classList.toggle("d-none", isLoggedIn));
+    loadCategories();
+  });
+
+ 
+function handleAdminLogin() {
+  const username = document.getElementById("adminUsername").value;
+  const password = document.getElementById("adminPassword").value;
+
+  fetch("http://localhost:5000/api/admin/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  })
+    .then(async res => {
+      const data = await res.json();
+      if (res.ok && data.success) {
+        bootstrap.Modal.getInstance(document.getElementById("adminLoginModal")).hide();
+        localStorage.setItem("adminLoginTime", Date.now().toString());
+
+        showToast("Login successful", "success");
+
+        setTimeout(() => {
+          window.location.href = "./addProduct/addProduct.html";
+        }, 1000);
+      } else {
+        showToast("Login failed: " + data.message, "error");
+      }
+    })
+    .catch(err => {
+      showToast("Login error: " + err.message, "error");
+    });
+}
+</script>

@@ -1,0 +1,23 @@
+# Ignore frontend config.js
+/frontend/config.js
+
+# Ignore .env file
+/backend/.env
+
+# Node modules (backend and frontend)
+**/node_modules/
+
+# Build output
+**/build/
+**/dist/
+
+# Logs
+*.log
+
+# IDE/editor/system files
+.vscode/
+.DS_Store
+Thumbs.db
+# Ignore image folder
+/frontend/imges/
+/backend/upload/
